@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Perfume Layering</string>
+    <string name="title_activity_main">Perfume Layering</string>
+    <string name="package_name">com.scentviking.perfumelayering</string>
+    <string name="custom_url_scheme">com.scentviking.perfumelayering</string>
+</resources>

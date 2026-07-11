@@ -1,0 +1,472 @@
+[
+ {
+  "step": 1,
+  "action": "Normalize brand names"
+ },
+ {
+  "step": 1,
+  "brandChanges": 4,
+  "details": {
+   "Armani": "Giorgio Armani",
+   "MFK": "Maison Francis Kurkdjian",
+   "YSL": "Yves Saint Laurent",
+   "Viktor&Rolf": "Viktor & Rolf"
+  }
+ },
+ {
+  "step": 2,
+  "action": "Build identity keys"
+ },
+ {
+  "step": 3,
+  "action": "Strict duplicate detection (brand+name+concentration)"
+ },
+ {
+  "step": 3,
+  "strictDupGroups": 5,
+  "total": 5
+ },
+ {
+  "step": 4,
+  "action": "Cross-brand duplicate detection (MFK/YSL/etc)"
+ },
+ {
+  "step": 4,
+  "crossBrandDupGroups": 34,
+  "details": [
+   {
+    "name": "pour homme",
+    "brands": [
+     "Argos",
+     "Versace"
+    ],
+    "indices": [
+     66,
+     854
+    ]
+   },
+   {
+    "name": "london",
+    "brands": [
+     "Burberry",
+     "Widian"
+    ],
+    "indices": [
+     138,
+     865
+    ]
+   },
+   {
+    "name": "good girl gone bad",
+    "brands": [
+     "Carolina Herrera",
+     "Kilian"
+    ],
+    "indices": [
+     155,
+     378
+    ]
+   },
+   {
+    "name": "after effect",
+    "brands": [
+     "Fragrance World",
+     "French Avenue"
+    ],
+    "indices": [
+     234,
+     245
+    ]
+   },
+   {
+    "name": "liquid brun",
+    "brands": [
+     "Fragrance World",
+     "French Avenue"
+    ],
+    "indices": [
+     240,
+     249
+    ]
+   },
+   {
+    "name": "mocha wood",
+    "brands": [
+     "Fragrance World",
+     "French Avenue"
+    ],
+    "indices": [
+     241,
+     1206
+    ]
+   },
+   {
+    "name": "intense oud",
+    "brands": [
+     "Gucci",
+     "Paris Corner"
+    ],
+    "indices": [
+     273,
+     1922
+    ]
+   },
+   {
+    "name": "the scent",
+    "brands": [
+     "Hugo Boss",
+     "Paris Corner"
+    ],
+    "indices": [
+     292,
+     2018
+    ]
+   },
+   {
+    "name": "haya",
+    "brands": [
+     "Lattafa",
+     "Swiss Arabian"
+    ],
+    "indices": [
+     457,
+     809
+    ]
+   },
+   {
+    "name": "daisy",
+    "brands": [
+     "Marc Jacobs",
+     "Superz"
+    ],
+    "indices": [
+     645,
+     1609
+    ]
+   },
+   {
+    "name": "candy",
+    "brands": [
+     "Prada",
+     "Superz"
+    ],
+    "indices": [
+     770,
+     1561
+    ]
+   },
+   {
+    "name": "l'homme",
+    "brands": [
+     "Prada",
+     "Yves Saint Laurent"
+    ],
+    "indices": [
+     772,
+     1077
+    ]
+   },
+   {
+    "name": "erba pura",
+    "brands": [
+     "Sospiro",
+     "Xerjoff"
+    ],
+    "indices": [
+     801,
+     876
+    ]
+   },
+   {
+    "name": "stronger with you intensely",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1035,
+     1739
+    ]
+   },
+   {
+    "name": "stronger with you absolutely",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1036,
+     1740
+    ]
+   },
+   {
+    "name": "royal oud",
+    "brands": [
+     "Creed",
+     "Superz"
+    ],
+    "indices": [
+     1492,
+     1592
+    ]
+   },
+   {
+    "name": "stronger with you",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1648,
+     1660
+    ]
+   },
+   {
+    "name": "stronger with you leather",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1649,
+     1743
+    ]
+   },
+   {
+    "name": "stronger with you oud",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1650,
+     1744
+    ]
+   },
+   {
+    "name": "stronger with you amber",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1651,
+     1745
+    ]
+   },
+   {
+    "name": "stronger with you freeze",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1652,
+     1742
+    ]
+   },
+   {
+    "name": "stronger with you only",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1653,
+     1741
+    ]
+   },
+   {
+    "name": "stronger with you sandalwood",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1654,
+     1747,
+     2057
+    ]
+   },
+   {
+    "name": "stronger with you tobacco",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1655,
+     1746
+    ]
+   },
+   {
+    "name": "because it's you",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1656,
+     1661
+    ]
+   },
+   {
+    "name": "because it is you",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1657,
+     1754
+    ]
+   },
+   {
+    "name": "in love with you",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1658,
+     1759
+    ]
+   },
+   {
+    "name": "in love with you freeze",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1659,
+     1760
+    ]
+   },
+   {
+    "name": "stronger with you parfum",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1748,
+     1749
+    ]
+   },
+   {
+    "name": "stronger with you eau de parfum",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1750,
+     1751
+    ]
+   },
+   {
+    "name": "stronger with you limited edition",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1752,
+     1753
+    ]
+   },
+   {
+    "name": "because it's you freeze",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1755,
+     1756
+    ]
+   },
+   {
+    "name": "because it's you absolu",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1757,
+     1758
+    ]
+   },
+   {
+    "name": "in love with you freeze 2020",
+    "brands": [
+     "Giorgio Armani",
+     "Emporio Armani"
+    ],
+    "indices": [
+     1761,
+     1762
+    ]
+   }
+  ]
+ },
+ {
+  "step": 5,
+  "action": "Merging duplicates"
+ },
+ {
+  "step": 5,
+  "mergedRecords": 40,
+  "idRedirects": 39
+ },
+ {
+  "step": 6,
+  "action": "Removing invalid/placeholder records"
+ },
+ {
+  "step": 6,
+  "removedCount": 39,
+  "details": []
+ },
+ {
+  "step": 7,
+  "action": "Clean fragrance names"
+ },
+ {
+  "step": 8,
+  "action": "Deduplicate notes within records"
+ },
+ {
+  "step": 9,
+  "action": "Building final array"
+ },
+ {
+  "step": 10,
+  "action": "Validation"
+ },
+ {
+  "step": 10,
+  "validations": [
+   {
+    "check": "All records have brand",
+    "pass": true,
+    "failCount": 0
+   },
+   {
+    "check": "All records have name",
+    "pass": true,
+    "failCount": 0
+   },
+   {
+    "check": "No remaining duplicates",
+    "pass": true,
+    "failCount": 0
+   },
+   {
+    "check": "Flankers remain separate",
+    "pass": true
+   }
+  ]
+ }
+]

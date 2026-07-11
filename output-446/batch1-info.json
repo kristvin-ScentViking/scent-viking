@@ -1,0 +1,114 @@
+{
+  "batch": 1,
+  "date": "2026-07-10T23:05:18.678Z",
+  "recordsAdded": 500,
+  "totalAfter": 2521,
+  "brandsAfter": 105,
+  "composition": [
+    {
+      "brand": "Annick Goutal",
+      "added": 33,
+      "existing": 0
+    },
+    {
+      "brand": "Avon",
+      "added": 33,
+      "existing": 0
+    },
+    {
+      "brand": "Azzaro",
+      "added": 33,
+      "existing": 5
+    },
+    {
+      "brand": "Burberry",
+      "added": 33,
+      "existing": 9
+    },
+    {
+      "brand": "Bvlgari",
+      "added": 33,
+      "existing": 5
+    },
+    {
+      "brand": "Byredo",
+      "added": 33,
+      "existing": 9
+    },
+    {
+      "brand": "Cartier",
+      "added": 33,
+      "existing": 0
+    },
+    {
+      "brand": "Davidoff",
+      "added": 33,
+      "existing": 0
+    },
+    {
+      "brand": "Diesel",
+      "added": 33,
+      "existing": 2
+    },
+    {
+      "brand": "Coach",
+      "added": 29,
+      "existing": 0
+    },
+    {
+      "brand": "Amouage",
+      "added": 26,
+      "existing": 21
+    },
+    {
+      "brand": "Chanel",
+      "added": 26,
+      "existing": 17
+    },
+    {
+      "brand": "Creed",
+      "added": 26,
+      "existing": 15
+    },
+    {
+      "brand": "Armaf",
+      "added": 18,
+      "existing": 44
+    },
+    {
+      "brand": "Bentley",
+      "added": 15,
+      "existing": 0
+    },
+    {
+      "brand": "Ajmal",
+      "added": 14,
+      "existing": 3
+    },
+    {
+      "brand": "Commodity",
+      "added": 13,
+      "existing": 0
+    },
+    {
+      "brand": "Clarins",
+      "added": 10,
+      "existing": 0
+    },
+    {
+      "brand": "Dior",
+      "added": 10,
+      "existing": 123
+    },
+    {
+      "brand": "Argos",
+      "added": 8,
+      "existing": 12
+    },
+    {
+      "brand": "Bharara",
+      "added": 8,
+      "existing": 0
+    }
+  ]
+}

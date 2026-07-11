@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfume Layering by Scent Viking</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/scent-viking-logo.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/scent-viking-logo.png">
+<link rel="apple-touch-icon" href="assets/img/scent-viking-logo.png">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="assets/css/scent-viking.css?v=3.1.309">
+<script src="assets/js/sv-startup.js?v=3.1.309"></script>
+
+
+
+
+
+
+
+</head>
+<body>
+<div id="splash" class="splash">
+  <div>
+    <div class="splashMonogram">
+      <img src="assets/img/scent-viking-logo.png" alt="Scent Viking" class="splashLogoImg">
+    </div>
+    <div class="splashTitle">Perfume Layering</div>
+    <div class="splashSubtitle">by <strong>Scent Viking</strong></div>
+    <div id="svLoadingText" class="splashLoading">Loading...</div>
+  </div>
+</div>
+
+
+
+<div id="shareModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:99999; padding:18px; overflow:auto;">
+  <div style="max-width:520px; margin:0 auto;">
+    <button class="btn btn2" onclick="closeShareModal()">Close</button>
+    <div class="card">
+      <div class="screenTitle">Share Card</div>
+      <div class="small">Share directly or copy the text for TikTok, Instagram or messages.</div>
+      <img id="shareCardImg" style="width:100%; margin-top:14px; border-radius:18px; border:1px solid rgba(201,166,70,.22);">
+      <textarea id="svShareMessage" rows="3" placeholder="Add a message (optional)"></textarea>
+      <div class="svShareActions">
+        <button class="btn" onclick="shareShareCard(this)">Share</button>
+        <button class="btn btn2" onclick="copyShareText()">Copy Text</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <div class="header">
+
+  </div>
+
+  <div id="home" class="screen active">
+    <div class="homeHero">
+      <div class="homeHeroTop">
+        <div class="homeMonogram">
+          <img src="assets/img/scent-viking-logo.png" alt="Scent Viking" class="homeLogoImg">
+        </div>
+        <div>
+          <div class="homeHeroEyebrow">Scent Viking</div>
+          <div class="homeHeroTitle">Perfume Layering</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="svWeatherCard" class="svWtCard"></div>
+
+    <div id="svBestFragranceToday"></div>
+
+    <div id="svBestLayerToday"></div>
+
+    <div id="svOccasionChips"></div>
+
+    <div id="svWearToday"></div>
+
+    <div class="homeSectionLabel homeSectionLabelTight">Quick actions</div>
+    <div class="homePrimaryGrid">
+      <button class="homeActionCard homePrimaryCard" onclick="sv309OpenFindLite()">
+        <div class="homeIcon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></div>
+        <div><div class="homeActionTitle">Find Best Layers</div><div class="homeActionText">Get matches for any fragrance</div></div>
+      </button>
+      <button class="homeActionCard homePrimaryCard" onclick="svOpenCollectionFast()">
+        <div class="homeIcon"><svg viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M11 2v5l-3 3v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V10l-3-3V2"/><path d="M9 14h6"/></svg></div>
+        <div><div class="homeActionTitle">My Collection</div><div class="homeActionText">Manage and browse your bottles</div></div>
+      </button>
+      <button class="homeActionCard homePrimaryCard" onclick="svOpenProfile(event)" data-sv-open-profile>
+        <div class="homeIcon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><rect x="3" y="17" width="4" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/></svg></div>
+        <div><div class="homeActionTitle">My Scent Profile</div><div class="homeActionText">Stats, brands, notes and insights</div></div>
+      </button>
+      <button class="homeActionCard homePrimaryCard" onclick="svOpenScanBottle(event)" data-sv-open-scanner>
+        <div class="homeIcon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M3 17v2a2 2 0 0 0 2 2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M17 21h2a2 2 0 0 0 2-2v-2"/></svg></div>
+        <div><div class="homeActionTitle">Scan Bottle</div><div class="homeActionText">Identify fragrance by label scan</div></div>
+      </button>
+    </div>
+
+    <div class="homeInfoLinks">
+      <button class="svTinyLink" onclick="show('about')">About</button>
+      <span class="svTinySep">|</span>
+      <button class="svTinyLink" onclick="show('privacy')">Privacy Policy</button>
+    </div>
+  </div>
+
+  <div id="personal" class="screen">
+    <div class="topbar"><div class="screenTitle">Personal Picks</div><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div class="card">
+      <div class="screenTitle">Personal Recommendations</div>
+      <div class="small">Open Layer of the Day, Best Layers or Wear Today from the home screen.</div>
+      <button class="btn" onclick="sv3176OpenPersonal('best')">Open Personal Picks</button>
+    </div>
+  </div>
+
+  <div id="collection" class="screen">
+    <div class="topbar"><div class="screenTitle">My Collection</div><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div class="card">
+      <div class="toolRow">
+        <button class="btn btn2" onclick="svAddOpen()">+ Add</button>
+        <button class="btn btn2" onclick="svOpenProfile(event)" data-sv-open-profile>My Scent Profile</button>
+      </div>
+      <label>Search your fragrances</label>
+      <input id="collectionSearch" placeholder="Search brand or fragrance..." >
+
+      <label>Brand</label>
+      <select id="collectionBrand" ></select>
+
+      <div class="toolRow">
+        <button class="btn btn2" onclick="clearCollection()">Clear</button>
+        <button class="btn btn2" onclick="exportCollection()">Export</button>
+        <button class="btn btn2" onclick="importCollection()">Import Backup</button>
+      </div>
+
+      <div id="collectionList"></div>
+    </div>
+  </div>
+
+  <div id="stats" class="screen">
+    <div class="topbar"><div class="screenTitle">My Scent Profile</div><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div id="svProfileContent" class="svProfileContent"></div>
+  </div>
+
+  <div id="find" class="screen">
+    <div class="topbar"><div class="screenTitle">Find Layers</div><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div class="card">
+      <div class="screenTitle">Find Layers</div>
+      <div class="small">Scent Viking fast view. Search and tap a fragrance.</div>
+      <button class="btn" onclick="sv309OpenFindLite()">Open Find Layers</button>
+      <div id="findResult"></div>
+    </div>
+  </div>
+
+
+  <div id="blend" class="screen">
+    <div class="topbar"><div class="screenTitle">Blend Preview</div><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div class="card">
+      <label>First fragrance</label>
+      <button class="sv320BrandBtn" id="blendABtn" data-sv-blend-slot="A">Choose fragrance...</button>
+      <input type="hidden" id="blendA" value="">
+
+      <label>Second fragrance</label>
+      <button class="sv320BrandBtn" id="blendBBtn" data-sv-blend-slot="B">Choose fragrance...</button>
+      <input type="hidden" id="blendB" value="">
+
+      <label>Ratio</label>
+      <div class="ratioButtons">
+        <button class="btn btn2" onclick="setBlendRatio(1,1)">1:1</button>
+        <button class="btn btn2" onclick="setBlendRatio(2,1)">2:1</button>
+        <button class="btn btn2" onclick="setBlendRatio(1,2)">1:2</button>
+      </div>
+
+      <button class="btn" onclick="previewBlend()">Preview Blend</button>
+      <div id="blendResult"></div>
+    </div>
+  </div>
+
+  <div id="recipes" class="screen">
+    <div class="topbar"><div class="screenTitle">Recipes</div><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div class="card">
+      <label>Category</label>
+      <select id="recipeCat" onchange="renderRecipes()">
+        <option value="">All</option><option value="Summer">Summer</option><option value="Office safe">Office safe</option><option value="Sweet gourmand">Sweet gourmand</option><option value="Date night">Date night</option><option value="Beast mode">Beast mode</option><option value="Winter">Winter</option>
+      </select>
+      <input id="recipeSearch" placeholder="Search recipes..." oninput="renderRecipes()">
+      <div id="recipeList"></div>
+    </div>
+  </div>
+
+  <div id="brands" class="screen">
+    <div class="topbar"><div class="screenTitle">Brands</div><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div class="card">
+      <label>Search brand/fragrance</label>
+      <input id="brandSearch" placeholder="Search brand or fragrance..." oninput="renderBrandLibrary()">
+      <label>Choose brand</label>
+      <select id="brandLibrarySelect" onchange="renderBrandLibrary()"></select>
+      <div id="brandLibrary"></div>
+    </div>
+  </div>
+
+  <div id="saved" class="screen">
+    <div class="topbar"><div class="screenTitle">Saved</div><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div class="card">
+      <div class="toolRow">
+        <button class="btn btn2" onclick="exportSaved()">Export Saved</button>
+        <button class="btn btn2" onclick="toggleImportBox()">Import Saved</button>
+      </div>
+      <div id="importArea" style="display:none; margin-top:12px;">
+        <textarea id="importText" class="importBox" placeholder="Paste saved JSON here"></textarea>
+        <button class="btn" onclick="importSaved()">Import</button>
+      </div>
+      <div id="savedList"></div>
+      <button class="btn btn2" onclick="clearSaved()">Clear Saved</button>
+    </div>
+  </div>
+
+  <div class="footerInfo">Perfume Layering | by Scent Viking</div>
+</div>
+
+
+<div id="about" class="screen">
+    <div class="top"><h2>About</h2><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+    <div class="match" style="text-align:center">
+      <div style="width:64px;height:64px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(216,186,87,.44);background:radial-gradient(circle at 50% 12%,rgba(255,232,145,.18),transparent 45%),linear-gradient(145deg,rgba(34,27,12,.96),rgba(5,5,5,.98));box-shadow:inset 0 0 20px rgba(216,186,87,.07),0 16px 34px rgba(0,0,0,.34)">
+        <img src="assets/img/scent-viking-logo.png" alt="Scent Viking" style="width:100%;height:100%;object-fit:contain;display:block">
+      </div>
+      <div class="matchName">Perfume Layering</div>
+      <div class="small">by Scent Viking</div>
+      <div class="why">
+        Perfume Layering helps you discover fragrance combinations, save favorite combos, rate layering recipes and find bottles through shop links.
+      </div>
+      <div class="small"><strong>Build:</strong> Scent Viking Build 3.1.309 Scan Bottle V3</div>
+      <div class="small"><strong>Contact:</strong> scentviking@gmail.com</div>
+      <div class="tagline" id="counter" style="margin-top:12px">2056 fragrances | 104 brands</div>
+    </div>
+
+    <div class="match">
+      <div class="matchName">Affiliate disclosure</div>
+      <div class="why">
+        Some shop buttons may use affiliate links or discount codes. Scent Viking may earn a commission or benefit when you buy through these links, at no extra cost to you.
+      </div>
+      <div class="small">Current code: <strong>ilmurinn</strong></div>
+    </div>
+
+    <div class="match">
+      <div class="matchName">Disclaimer</div>
+      <div class="why">
+        Layering suggestions are for fragrance discovery and entertainment. Test on skin before wearing a combo outside. Fragrance performance and smell can vary by skin, weather and dose.
+      </div>
+    </div>
+
+    <button class="btn btn2" onclick="show('privacy')">Privacy Policy</button>
+  </div>
+
+<div id="privacy" class="screen">
+    <div class="top"><h2>Privacy Policy</h2><button class="btn btn2 back" onclick="show('home')">Back</button></div>
+
+    <div class="match">
+      <div class="matchName">Privacy Policy</div>
+      <div class="small">Last updated: 2026-05-01</div>
+      <div class="why">
+        Perfume Layering by Scent Viking is designed to help users explore fragrance layering combinations. This policy explains what data the app uses.
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="matchName">Data stored on your device</div>
+      <div class="why">
+        The app may store saved combos, star ratings and collection choices locally in your browser or installed web app storage. This helps the app remember your preferences on the same device.
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="matchName">Firebase</div>
+      <div class="why">
+        The app is hosted with Firebase Hosting and may use Firebase services for app delivery and database features. Firebase may process technical data needed to operate the service.
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="matchName">No account required</div>
+      <div class="why">
+        The current app does not require you to create a user account. Do not enter sensitive personal information into the app.
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="matchName">Affiliate links</div>
+      <div class="why">
+        The app may open shop links, including ilmvatn.net links and the discount code ilmurinn. These third-party sites have their own privacy policies and checkout terms.
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="matchName">Contact</div>
+      <div class="why">
+        For privacy questions or data requests, contact Scent Viking at scentviking@gmail.com.
+      </div>
+    </div>
+  </div>
+
+
+  <div id="submitRecipe" class="screen">
+    <div class="top"><h2>Submit Recipe</h2><button class="back" onclick="show('home')">Back</button></div>
+
+    <div class="recipeFormCard">
+      <div class="matchName">Save your own layering recipe</div>
+      <div class="small">Stored locally on this device. Public community sharing comes later.</div>
+
+      <label class="recipeLabel">Fragrance 1</label>
+      <input id="submitFrag1Search" class="recipeInput" list="submitRecipePerfumeList" placeholder="Search fragrance 1">
+
+      <label class="recipeLabel">Fragrance 2</label>
+      <input id="submitFrag2Search" class="recipeInput" list="submitRecipePerfumeList" placeholder="Search fragrance 2">
+
+      <datalist id="submitRecipePerfumeList"></datalist>
+
+      <label class="recipeLabel">Spray ratio</label>
+      <select id="submitRatio" class="recipeSelect">
+        <option value="1 spray + 1 spray">1 spray + 1 spray</option>
+        <option value="2 sprays + 1 spray">2 sprays + 1 spray</option>
+        <option value="1 spray + 2 sprays">1 spray + 2 sprays</option>
+        <option value="3 sprays + 1 spray">3 sprays + 1 spray</option>
+        <option value="1 spray + 3 sprays">1 spray + 3 sprays</option>
+        <option value="Custom">Custom</option>
+      </select>
+
+      <label class="recipeLabel">Occasion</label>
+      <select id="submitOccasion" class="recipeSelect">
+        <option value="Anytime">Anytime</option>
+        <option value="Date night">Date night</option>
+        <option value="Office safe">Office safe</option>
+        <option value="Night out">Night out</option>
+        <option value="Casual">Casual</option>
+        <option value="Formal">Formal</option>
+        <option value="Vacation">Vacation</option>
+      </select>
+
+      <label class="recipeLabel">Season</label>
+      <select id="submitSeason" class="recipeSelect">
+        <option value="All seasons">All seasons</option>
+        <option value="Winter">Winter</option>
+        <option value="Spring">Spring</option>
+        <option value="Summer">Summer</option>
+        <option value="Autumn">Autumn</option>
+      </select>
+
+      <label class="recipeLabel">Why it works</label>
+      <textarea id="submitWhy" class="recipeTextarea" placeholder="Example: Warm vanilla lifts the amber and makes the combo smoother."></textarea>
+
+      <label class="recipeLabel">Your name or nickname, optional</label>
+      <input id="submitName" class="recipeInput" placeholder="Scent Viking fan">
+
+      <button class="btn" style="margin-top:14px;" onclick="saveSubmittedRecipe()">Save Recipe</button>
+      <button class="btn btn2" onclick="clearSubmitRecipeForm()">Clear</button>
+    </div>
+
+    <div class="recipeFormCard">
+      <div class="matchName">Your submitted recipes</div>
+      <div id="submittedRecipesList"></div>
+    </div>
+  </div>
+
+
+<div id="svAddOverlay" class="svAddOverlay" aria-hidden="true">
+  <div class="svAddSheet" role="dialog" aria-modal="true" aria-label="Add fragrance">
+    <div class="svAddHead">
+      <div>
+        <div class="svAddTitle">Add Fragrance</div>
+        <div class="svAddHint">Search the base and add bottles to My Collection.</div>
+      </div>
+      <button class="svAddClose" type="button" onclick="svAddClose()">x</button>
+    </div>
+    <div class="svAddSearchWrap">
+      <input id="svAddSearch" placeholder="Search brand or fragrance..." autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div id="svAddResults" class="svAddResults"></div>
+  </div>
+</div>
+<div id="svAddFab" class="svAddFab" role="button" tabindex="0" aria-label="Add fragrance">+</div>
+
+<script defer src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+<script defer src="/__/firebase/init.js"></script>
+
+
+<!-- SV 3.0.25 removed Build 2.7.0 live hub script for mobile performance. -->
+
+
+
+
+
+
+
+<!-- Removed old Find Layers Pro style in 3.0.20. Collection code below is preserved. -->
+
+
+<!-- Removed old Mobile Find Fix script in 3.0.20. Collection restore blocks are untouched. -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Build 3.1.309 Home Brands Cleanup -->
+
+
+
+
+
+
+
+<!-- Build 3.1.309 Layering Vault Saved Combos Upgrade -->
+
+
+
+
+
+<!-- Build 3.1.309 Blend Picker Button Fix -->
+
+
+
+
+<!-- Build 3.1.309 Stable Handoff Base -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Build 3.1.309 Unified Fragrance Picker -->
+
+
+
+<!-- Build 3.1.309 Quality Guard -->
+
+
+
+</body>
+</html>
+
+

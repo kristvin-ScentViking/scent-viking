@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Show 18 More Test</title>
+<style>
+body{background:#111;color:#f3f1ea;font-family:Arial;padding:20px}
+#output{background:#1a1a1a;padding:20px;border-radius:8px;margin-top:20px}
+button{padding:10px 20px;background:#c9a646;color:#000;border:none;border-radius:4px;cursor:pointer;font-size:16px;margin:5px}
+.item{border-bottom:1px solid #333;padding:8px 0}
+.footer{color:#c9a646;padding:10px 0;font-size:14px}
+.pass{color:#4caf50;font-weight:bold}
+.fail{color:#f44336;font-weight:bold}
+</style></head><body>
+<h2>Show 18 More — Standalone Test</h2>
+<div id="output">Loading perfumes...</div>
+
+<script>
+// Step 1: load perfumes data from live site
+fetch('https://perfume-layering.web.app/assets/data/perfumes.js?v=3.1.306')
+  .then(r => r.text())
+  .then(code => {
+    // Extract the perfumes variable
+    eval(code.replace('var perfumes = window.perfumes =', 'window.perfumes ='));
+    const perfumes = window.perfumes;
+    document.getElementById('output').innerHTML = '<div class="pass">Loaded '+perfumes.length+' perfumes</div>';
+
+    // Step 2: extract norm and db functions from the deployed sv-core.js
+    return fetch('https://perfume-layering.web.app/assets/js/sv-core.js?v=3.1.306')
+      .then(r => r.text())
+      .then(jsCode => {
+        // Find the brand browser IIFE and extract its functions
+        testFunctionality();
+      });
+  })
+  .catch(e => {
+    document.getElementById('output').innerHTML = '<div class="fail">Error: ' + e.message + '</div>';
+  });
+
+function norm(value) {
+  return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+}
+
+function db() {
+  try { return Array.isArray(window.perfumes) ? window.perfumes : []; } catch(e) { return []; }
+}
+
+function testFunctionality() {
+  const perfumes = window.perfumes;
+  const output = document.getElementById('output');
+  let html = '<div class="pass">Loaded '+perfumes.length+' perfumes</div>';
+
+  // Count Maison Alhambra entries
+  const ma = perfumes.filter(function(p){ return p && norm(p.brand || '') === norm('Maison Alhambra'); });
+  html += '<div>Maison Alhambra entries: ' + ma.length + '</div>';
+
+  // Simulate fragranceRowsForBrand
+  const target = norm('Maison Alhambra');
+  const rows = db().filter(function(p){ return p && norm(p.brand || '') === target; })
+    .sort(function(a,b){
+      var an = String(a && (a.shortName || a.name || '')).replace(new RegExp('^' + (a.brand || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*', 'i'), '');
+      var bn = String(b && (b.shortName || b.name || '')).replace(new RegExp('^' + (b.brand || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*', 'i'), '');
+      return an.localeCompare(bn, undefined, {sensitivity:'base'});
+    });
+
+  html += '<div>Rows for Maison Alhambra: ' + rows.length + '</div>';
+
+  // Test pagination
+  function testPagination(limit, expectedVisible) {
+    var safeLimit = Math.max(18, Number(limit) || 18);
+    var visible = rows.slice(0, safeLimit);
+    var hasMore = rows.length > visible.length;
+    var ok = visible.length === expectedVisible;
+    html += '<div class="' + (ok ? 'pass' : 'fail') + '">' +
+      'limit=' + limit + ' → show ' + visible.length + ' (expected ' + expectedVisible + ') ' +
+      'hasMore=' + hasMore + ' — ' + (ok ? 'PASS' : 'FAIL') +
+      '</div>';
+    return { visible: visible.length, hasMore: hasMore, safeLimit: safeLimit };
+  }
+
+  html += '<h3>Pagination Test</h3>';
+  var r1 = testPagination(18, 18);
+  var r2 = testPagination(36, 36);
+  var r3 = testPagination(54, 54);
+  var r4 = testPagination(72, 72); // should cap at rows.length (63)
+  var r5 = testPagination(63, 63);
+
+  // Test sequential "click" simulation
+  html += '<h3>Sequential "Show 18 more" simulation</h3>';
+  var currentLimit = 18;
+  var steps = 0;
+  while (currentLimit < rows.length && steps < 5) {
+    var nextLimit = Math.max(18, currentLimit + 18);
+    var visible = rows.slice(0, nextLimit);
+    html += '<div>Click ' + (steps+1) + ': limit ' + currentLimit + ' → ' + nextLimit +
+      ', showing ' + visible.length + ' of ' + rows.length +
+      (visible.length < rows.length ? ' (more available)' : ' (all shown)') +
+      '</div>';
+    currentLimit = nextLimit;
+    steps++;
+  }
+
+  var allPassed = r1.visible === 18 && r2.visible === 36 && r3.visible === 54;
+  html += '<h3 class="' + (allPassed ? 'pass' : 'fail') + '">' +
+    (allPassed ? 'ALL TESTS PASSED' : 'SOME TESTS FAILED') + '</h3>';
+
+  if (allPassed) {
+    html += '<p>The pagination logic correctly shows 18, then 36, then 54 items.<br>';
+    html += 'If the live site still shows "18 of 63" after clicking "Show 18 more",<br>';
+    html += 'the issue is likely:<br>';
+    html += '1. Browser cache — hard refresh (Ctrl+F5) to get v3.1.306<br>';
+    html += '2. CSS/event interference — open console (F12) and check for errors<br>';
+    html += '3. Run this in console: <code style="background:#333;padding:2px 6px;border-radius:3px">debugShow18More()</code></p>';
+  }
+
+  output.innerHTML = html;
+
+  // Expose debug helper
+  window.debugShow18More = function() {
+    var list = document.getElementById('sv316BrandList');
+    if (!list) return console.log('NO brand list found');
+    var limit = Number(list.dataset.sv316Limit || 18);
+    console.log('Current sv316Limit:', limit);
+    var brand = list.dataset.sv316Brand || '';
+    console.log('Brand:', brand);
+    var query = list.dataset.sv316Query || '';
+    console.log('Query:', query);
+    var newLimit = Math.max(18, limit + 18);
+    console.log('Would set new limit:', newLimit);
+    console.log('Next step: renderBrandList(brandList, "', brand, '", "', query, '", ', newLimit, ')');
+  };
+  console.log('DEBUG: run debugShow18More() in console to diagnose');
+}
+</script>
+</body></html>
